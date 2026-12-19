@@ -155,6 +155,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(
 .count{font-size:16px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
 .count b{color:var(--red);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
 #phases tr.now td{background:var(--warn-soft)}
+@media(max-width:600px){#phases tr.now{background:var(--warn-soft)}#phases tr.now td{background:transparent}.stack td.w{width:auto;white-space:normal}}
 #phases .here{display:none;color:var(--red);font-weight:900;font-size:13px}
 #phases tr.now .here{display:block}
 td.w{white-space:nowrap;font-weight:900;width:8.5em}
@@ -9030,7 +9031,7 @@ fbT.addEventListener('click',()=>{fbManual=true;setFb(fb.classList.contains('clo
 const sentinel=document.createElement('div');fb.parentNode.insertBefore(sentinel,fb);
 new IntersectionObserver(es=>{es.forEach(en=>{
   if(!en.isIntersecting&&en.boundingClientRect.top<0){if(!fbManual)setFb(false)}
-  else{fbManual=false;setFb(true)}
+  else if(!fbManual){setFb(true)}
 })},{rootMargin:'-58px 0px 0px 0px'}).observe(sentinel);
 
 /* タイマー */
