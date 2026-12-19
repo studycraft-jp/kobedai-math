@@ -372,8 +372,8 @@ nav.topbar a.on{background:var(--navy-soft);color:var(--navy)}
   </div>
   <p class="note prog" id="prog"></p>
   <p><button id="reviewOnly">要復習だけ解く</button> <span class="note" id="reviewNote"></span></p>
-  <div class="tools"><div class="fprog"><h3>分野別の記録</h3><div id="fieldProg"></div>
-    <p class="note" style="margin:6px 0 0">複数分野の問題は各分野に数えています。もう一度押すと「解けた／要復習」の記録を取り消せます。</p></div></div>
+  <div class="tools"><div class="fprog"><div class="fb-head"><h3 style="margin:0">分野別の記録</h3><button id="fpToggle" aria-expanded="true" style="margin-left:auto;min-height:38px;padding:4px 14px;font-size:13.5px">閉じる</button></div><div id="fpBody"><div id="fieldProg"></div>
+    <p class="note" style="margin:6px 0 0">複数分野の問題は各分野に数えています。もう一度押すと「解けた／要復習」の記録を取り消せます。</p></div></div></div>
   <div id="probs">
   <article class="prob" data-id="dif-01" data-f="微分・方程式" data-lv="基本" data-min="15" data-theme="3次関数の極値と文字定数">
   <div class="q"><p>\(a\) を実数の定数とし、\(f(x)=2x^3-3(a+1)x^2+6ax\) とする。</p><ol>
@@ -9028,6 +9028,10 @@ const fb=$('filterbar'),fbT=$('fbToggle');
 let fbManual=false;
 function setFb(open){fb.classList.toggle('closed',!open);fbT.textContent=open?'閉じる':'開く';fbT.setAttribute('aria-expanded',open)}
 fbT.addEventListener('click',()=>{fbManual=true;setFb(fb.classList.contains('closed'))});
+const fpT=$('fpToggle'),fpB=$('fpBody');
+function setFp(open){fpB.hidden=!open;fpT.textContent=open?'閉じる':'開く';fpT.setAttribute('aria-expanded',open);try{localStorage.setItem('kobeMathFp',open?'1':'0')}catch(e){}}
+fpT.addEventListener('click',()=>setFp(fpB.hidden));
+try{if(localStorage.getItem('kobeMathFp')==='0')setFp(false)}catch(e){}
 const sentinel=document.createElement('div');fb.parentNode.insertBefore(sentinel,fb);
 new IntersectionObserver(es=>{es.forEach(en=>{
   if(!en.isIntersecting&&en.boundingClientRect.top<0){if(!fbManual)setFb(false)}
