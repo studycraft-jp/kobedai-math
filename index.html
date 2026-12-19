@@ -5,106 +5,164 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>神戸大学文系数学 合格ノート</title>
 <meta name="description" content="神戸大学（前期・文系）二次試験数学の対策プリント。出題傾向、分野別の解法ポイント、オリジナル演習問題、本番までの学習計画。">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;800&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<meta name="theme-color" content="#FAF7F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1622" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20fill%3D%22%231D4E89%22%2F%3E%3Crect%20x%3D%2227%22%20y%3D%2230%22%20width%3D%2259%22%20height%3D%2250%22%20rx%3D%226%22%20fill%3D%22%23A8CDF0%22%2F%3E%3Crect%20x%3D%2215%22%20y%3D%2220%22%20width%3D%2259%22%20height%3D%2250%22%20rx%3D%226%22%20fill%3D%22%23FAF6EE%22%2F%3E%3Cline%20x1%3D%2226%22%20y1%3D%2262%22%20x2%3D%2266%22%20y2%3D%2262%22%20stroke%3D%22%237896B4%22%20stroke-width%3D%223%22%2F%3E%3Cline%20x1%3D%2246%22%20y1%3D%2228%22%20x2%3D%2246%22%20y2%3D%2262%22%20stroke%3D%22%237896B4%22%20stroke-width%3D%223%22%2F%3E%3Cpath%20d%3D%22M28%2040%20Q46%2072%2064%2040%22%20fill%3D%22none%22%20stroke%3D%22%231D4E89%22%20stroke-width%3D%225%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2246%22%20cy%3D%2256%22%20r%3D%224.5%22%20fill%3D%22%23D64541%22%2F%3E%3Crect%20x%3D%2262%22%20y%3D%2264%22%20width%3D%2212%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%23D64541%22%2F%3E%3C%2Fsvg%3E" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{--paper:#fdfcf7;--desk:#e9e7df;--ink:#1d1d1d;--mute:#5c5a55;--rule:#bdb9ad;--head:#ecebe4;--red:#c8321e;--mark:#fff27a}
-*{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:52px}
-body{margin:0;background:var(--desk);color:var(--ink);font:16px/1.85 "Zen Kaku Gothic New",sans-serif;overflow-x:clip}
-a{color:#1f4e8c}
-.sheet{max-width:860px;margin:0 auto;background:var(--paper);padding:28px clamp(16px,5vw,56px) 56px;border-inline:1px solid var(--rule)}
-@media(max-width:880px){.sheet{border:0}}
+:root{
+  --paper:#FAF7F0;--surface:#fff;--surface-2:#F0EAE0;--ink:#16283A;--ink-soft:#576B80;--line:#E6DFD1;
+  --navy:#1D4E89;--navy-soft:#DCE8F5;--sky:#A8CDF0;--red:#C0392B;--red-soft:#FDEBF0;
+  --ok:#157A4B;--ok-soft:#DFF3E6;--warn-soft:#FBEFD8;--mark:#DCE8F5;--focus:#1D4E89;
+  --f:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic UI",Meiryo,system-ui,sans-serif;--r:16px;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --paper:#0E1622;--surface:#182435;--surface-2:#213148;--ink:#EEF3F9;--ink-soft:#9DB2C8;--line:#26374D;
+  --navy:#9CC8FF;--navy-soft:#1D4E89;--sky:#3E6EA8;--red:#FF9A8A;--red-soft:#3D1D28;
+  --ok:#4FE0A8;--ok-soft:#123328;--warn-soft:#3D3114;--mark:#1D4E89;--focus:#9CC8FF}}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--paper);color:var(--ink);font:500 16px/1.85 var(--f);overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:var(--navy)}
+.sheet{max-width:760px;margin:0 auto;padding:16px 16px 120px}
+section{scroll-margin-top:64px}
 
-nav{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--ink)}
-nav .in{max-width:860px;margin:0 auto;display:flex;gap:2px;align-items:center;padding:4px clamp(10px,5vw,56px);overflow-x:auto}
-nav b{margin-right:auto;font-size:14px;white-space:nowrap;padding-right:10px}
-nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 8px}
-nav a:hover{text-decoration:underline}
-@media(max-width:560px){nav b{display:none}nav .in{justify-content:space-between}}
+/* ヘッダーバー（Q Loop系のブランドバー） */
+nav.topbar{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+nav.topbar .in{max-width:760px;margin:0 auto;display:flex;gap:4px;align-items:center;padding:6px 16px;min-height:56px}
+nav.topbar .brand{display:flex;align-items:center;gap:9px;margin-right:auto;font-weight:900;font-size:16px;letter-spacing:.02em;white-space:nowrap}
+nav.topbar .brand svg{width:30px;height:30px;border-radius:7px;flex:none}
+nav.topbar a{flex:none;color:var(--ink-soft);text-decoration:none;font-size:14px;font-weight:700;padding:8px 10px;border-radius:99px}
+nav.topbar a:hover{background:var(--surface-2);color:var(--ink)}
+nav.topbar a:active{transform:translateY(1px) scale(.98);filter:brightness(.94)}
+@media(max-width:720px){nav.topbar a{display:none}nav.topbar .brand{font-size:15px}}
 
-.kicker{margin:0;font-size:13px;color:var(--mute);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:4px}
-h1{font:800 clamp(28px,6vw,40px)/1.25 "Shippori Mincho",serif;margin:18px 0 6px;letter-spacing:.02em}
-.sub{margin:0 0 14px;font-size:15px}
-.dbl{border:0;border-top:3px double var(--ink);margin:0 0 18px}
+/* 下部固定タブ（スマホ） */
+.tabbar{display:none}
+@media(max-width:720px){
+.tabbar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar .in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
+.tabbar a{padding:7px 0 5px;font-size:11px;font-weight:800;color:var(--ink-soft);text-decoration:none;display:grid;justify-items:center;gap:2px;min-height:56px}
+.tabbar a:active{transform:translateY(1px) scale(.97);color:var(--navy)}
+.tabbar .ti{display:grid;place-items:center;width:38px;height:26px;border-radius:99px;background:var(--surface-2)}
+.tabbar .ti svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+}
 
-h2{display:flex;align-items:center;gap:10px;font-size:22px;line-height:1.3;margin:56px 0 14px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
-h2 .no{flex:none;display:inline-grid;place-items:center;width:1.5em;height:1.5em;background:var(--ink);color:var(--paper);font-size:18px}
-h3{font-size:17px;line-height:1.4;margin:28px 0 8px;padding-left:9px;border-left:5px solid var(--ink)}
+/* ヒーロー */
+header.hero{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:22px 20px 16px;margin-top:14px}
+.kicker{margin:0 0 12px;font-size:12.5px;font-weight:700;color:var(--ink-soft);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.kicker span{background:var(--surface-2);border-radius:99px;padding:3px 12px}
+h1{font:900 clamp(27px,6vw,38px)/1.3 var(--f);margin:0 0 6px;letter-spacing:.01em;text-wrap:balance}
+.sub{margin:0 0 12px;font-size:15px;font-weight:700;color:var(--navy)}
+.dbl{border:0;height:5px;border-radius:99px;background:linear-gradient(90deg,var(--navy) 0 55%,var(--sky) 55% 82%,#D64541 82%);margin:0 0 14px}
+
+h2{display:flex;align-items:center;gap:11px;font-size:22px;font-weight:900;line-height:1.35;margin:52px 0 14px;text-wrap:balance}
+h2 .no{flex:none;display:inline-grid;place-items:center;width:1.65em;height:1.65em;border-radius:50%;background:var(--navy);color:var(--paper);font-size:17px}
+@media (prefers-color-scheme:dark){h2 .no{color:#0E1622}}
+h3{font-size:17px;font-weight:900;line-height:1.45;margin:28px 0 8px;padding-left:11px;border-left:5px solid var(--sky);border-radius:3px}
 p{margin:.5em 0}
-strong{font-weight:700;background:linear-gradient(transparent 62%,var(--mark) 62%)}
-.note{font-size:13px;color:var(--mute)}
+strong{font-weight:900;background:linear-gradient(transparent 62%,var(--mark) 62%)}
+.note{font-size:13.5px;color:var(--ink-soft)}
 .red{color:var(--red)}
+ul,ol{padding-left:1.35em}
+li{margin:.3em 0}
 
-.box{position:relative;border:1.5px solid var(--ink);padding:16px 16px 10px;margin:24px 0 16px}
-.box>.lbl{position:absolute;top:-.85em;left:12px;background:var(--paper);padding:0 6px;font-weight:700;line-height:1.6}
-.box.red{border-color:var(--red)}.box.red>.lbl{color:var(--red)}
+.box{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 18px 12px;margin:28px 0 16px}
+.box>.lbl{position:absolute;top:-.95em;left:14px;background:var(--navy-soft);color:var(--navy);border-radius:99px;padding:2px 14px;font-weight:900;font-size:14px;line-height:1.7;max-width:calc(100% - 28px)}
+.box.red{border-color:var(--red)}
+.box.red>.lbl{background:var(--red-soft);color:var(--red)}
 .box ul{margin:.2em 0;padding-left:1.2em}.box li{margin:.25em 0}
 
-table{border-collapse:collapse;width:100%;font-size:15px}
-th,td{border:1px solid #8d8a80;padding:6px 8px;text-align:left;vertical-align:top}
-thead th{background:var(--head);font-weight:700;font-size:14px}
-.scroll{overflow-x:auto}
-#heat{font-size:13px;width:auto;min-width:100%}
-#heat th,#heat td{padding:3px 6px;text-align:center;white-space:nowrap}
-#heat tbody th{text-align:left;font-weight:400}
-#heat td.hot{color:var(--red)}
-#heat td.n{font-weight:700}
-#heat caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--mute);padding-top:6px;white-space:normal}
-td.y{white-space:nowrap;font-weight:700}
-@media(max-width:600px){table{font-size:14px}#heat{font-size:12px}#heat th,#heat td{padding:2px 4px}
- .stack,.stack tbody,.stack tr{display:block}.stack thead{display:none}.stack tr{border:1px solid #8d8a80;border-top:0;padding:6px 8px}.stack tr:first-child{border-top:1px solid #8d8a80}
- .stack td{display:flow-root;border:0;padding:2px 0 2px 4.6em}.stack td::before{content:attr(data-l);float:left;width:4.2em;margin-left:-4.6em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+.scroll{overflow-x:auto;border-radius:var(--r)}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:15px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+th,td{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th:last-child,td:last-child{border-right:0}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+thead th{background:var(--navy-soft);color:var(--navy);font-weight:900;font-size:14px}
+#heat{font-size:13.5px;width:auto;min-width:100%}
+#heat th,#heat td{padding:4px 7px;text-align:center;white-space:nowrap}
+#heat tbody th{text-align:left;font-weight:700;background:var(--surface)}
+#heat td{color:var(--navy)}
+#heat td.hot{color:var(--red);font-weight:900}
+#heat td.n{font-weight:900;color:var(--ink)}
+#heat caption{caption-side:bottom;text-align:left;font-size:13px;color:var(--ink-soft);padding-top:8px;white-space:normal}
+td.y{white-space:nowrap;font-weight:900}
+@media(max-width:600px){table{font-size:14px}#heat{font-size:12.5px}#heat th,#heat td{padding:3px 4px}
+ .stack,.stack tbody,.stack tr{display:block}
+ .stack{border:0;background:none;overflow:visible}
+ .stack thead{display:none}
+ .stack tr{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px 14px;margin-bottom:10px}
+ .stack td{display:flow-root;border:0;padding:3px 0 3px 4.6em}
+ .stack td::before{content:attr(data-l);float:left;width:4.2em;margin-left:-4.6em;color:var(--ink-soft);font-size:13px;font-weight:700}
+ .stack td:empty{display:none}}
 
-.pt dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:2px 8px;margin:0}
-.pt dt{font-weight:700;white-space:nowrap}.pt dd{margin:0}
-.pt h3 small{font-weight:400;font-size:13px;color:var(--mute);margin-left:8px}
-@media(max-width:560px){.pt dl{grid-template-columns:minmax(0,1fr)}.pt dd{margin-bottom:6px}}
+.pt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 12px;margin:14px 0}
+.pt h3{margin:0 0 8px}
+.pt dl{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:3px 10px;margin:0}
+.pt dt{font-weight:900;white-space:nowrap}.pt dd{margin:0}
+.pt h3 small{font-weight:700;font-size:13px;color:var(--ink-soft);margin-left:8px}
+@media(max-width:560px){.pt dl{grid-template-columns:minmax(0,1fr)}.pt dd{margin-bottom:7px}}
 
-button,select{font:inherit;font-size:15px;min-height:40px;touch-action:manipulation;border:1px solid var(--ink);border-radius:3px;background:var(--paper);color:var(--ink);padding:0 12px;cursor:pointer}
-select{font-size:16px}
-button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--red);outline-offset:2px}
-.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:14px 0 4px}
-.timer{display:flex;gap:6px;align-items:center}
-.timer output{font:700 22px/1 "Zen Kaku Gothic New";font-variant-numeric:tabular-nums;min-width:3.4em}
-.timer.done output{color:var(--red)}
+button,select{font:inherit;font-size:15px;font-weight:700;min-height:44px;touch-action:manipulation;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);padding:6px 18px;cursor:pointer;white-space:nowrap;transition:transform .08s,filter .08s,background .08s}
+button:active{transform:translateY(1px) scale(.98);filter:brightness(.93)}
+select{font-size:16px;border-radius:14px;padding:6px 12px;max-width:100%}
+button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin:12px 0}
+.tools label{font-weight:700}
+#set3,#more{background:var(--navy);border-color:var(--navy);color:var(--paper);font-weight:900}
+@media (prefers-color-scheme:dark){#set3,#more{color:#0E1622}}
+.timer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}
+.timer output{font:900 24px/1 var(--f);font-variant-numeric:tabular-nums;min-width:3.2em;text-align:center;background:var(--surface-2);border-radius:12px;padding:8px 6px}
+.timer.done output{color:var(--red);background:var(--red-soft)}
+.prog{font-weight:700}
 
-.prob{border-top:2px solid var(--ink);padding-top:10px;margin-top:34px}
-.prob header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
-.prob header h3{border:0;padding:0;margin:0;font:800 20px/1.3 "Shippori Mincho",serif}
-.prob .meta{font-size:13px;color:var(--mute)}
-.prob .meta .hard{color:var(--red);font-weight:700}
-.q{font-family:"Shippori Mincho",serif;font-weight:500;font-size:17px;margin:6px 0 10px}
+.prob{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 16px;margin-top:18px}
+.prob header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}
+.prob header h3{border:0;padding:0;margin:0;font:900 20px/1.3 var(--f);color:var(--navy)}
+.prob .meta{font-size:12.5px;font-weight:700;color:var(--ink-soft);background:var(--surface-2);border-radius:16px;padding:3px 12px}
+.prob .meta .hard{color:var(--red);font-weight:900}
+.q{font-weight:700;font-size:16.5px;margin:10px 0 12px;overflow-x:auto}
 .q ol{list-style:none;counter-reset:q;padding-left:2.2em;margin:.3em 0}
 .q li{counter-increment:q;position:relative;margin:.35em 0}
-.q li::before{content:"(" counter(q) ")";position:absolute;left:-2.2em}
-.acts{display:flex;flex-wrap:wrap;gap:6px}
-.acts .ok[aria-pressed=true]{background:var(--ink);color:var(--paper)}
-.acts .re[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
-.ans{display:none;margin:12px 0 0;padding:4px 0 4px 14px;border-left:3px solid var(--red)}
+.q li::before{content:"(" counter(q) ")";position:absolute;left:-2.2em;color:var(--navy);font-weight:900}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.acts .ok[aria-pressed=true]{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.acts .re[aria-pressed=true]{background:var(--red-soft);border-color:var(--red);color:var(--red)}
+.ans{display:none;margin:14px 0 0;padding:12px 16px 10px;border-radius:14px;background:var(--paper);border:1px solid var(--line);border-left:5px solid #D64541;overflow-x:auto}
 .ans.open{display:block}
-.ans h4{margin:.6em 0 .1em;font-size:15px;color:var(--red)}
+.ans h4{margin:.7em 0 .1em;font-size:15px;font-weight:900;color:var(--red)}
+.ans h4:first-child{margin-top:.2em}
 .ans p{margin:.3em 0}
-.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
-.katex{position:relative}.sheet{overflow-x:clip}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:4px 0}
+.katex{position:relative}
+[hidden]{display:none!important}
 
-.count{font-size:17px;margin:6px 0}
-.count b{color:var(--red);font-size:22px;font-variant-numeric:tabular-nums;white-space:nowrap}
-#phases tr.now td{background:#fff8c9}
-#phases .here{display:none;color:var(--red);font-weight:700;font-size:13px}
+.count{font-size:16px;font-weight:700;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 18px;margin:10px 0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px}
+.count b{color:var(--red);font-size:26px;font-weight:900;font-variant-numeric:tabular-nums;white-space:nowrap;margin-left:auto}
+#phases tr.now td{background:var(--warn-soft)}
+#phases .here{display:none;color:var(--red);font-weight:900;font-size:13px}
 #phases tr.now .here{display:block}
-td.w{white-space:nowrap;font-weight:700;width:8.5em}
+td.w{white-space:nowrap;font-weight:900;width:8.5em}
 
-footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-size:13px;color:var(--mute)}
-@media print{nav,.tools,.acts,.prog{display:none}body{background:#fff}.sheet{border:0;max-width:none}.ans{display:block}}
+footer{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--ink-soft);text-align:center}
+@media print{
+ nav.topbar,.tabbar,.tools,.acts,.prog{display:none!important}
+ body{background:#fff;color:#16283A}
+ .sheet{max-width:none;padding:0}
+ header.hero,.box,.pt,.prob,.count{border-color:#ccc;break-inside:avoid}
+ .ans{display:block}
+ a{color:#16283A;text-decoration:none}
+}
 </style>
 </head>
 <body>
 
-<nav><div class="in"><b>神戸大学文系数学 合格ノート</b><a href="#trend">出題傾向</a><a href="#points">解法ポイント</a><a href="#practice">演習問題</a><a href="#plan">学習計画</a></div></nav>
+<nav class="topbar"><div class="in"><span class="brand"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1D4E89"/><rect x="27" y="30" width="59" height="50" rx="6" fill="#A8CDF0"/><rect x="15" y="20" width="59" height="50" rx="6" fill="#FAF6EE"/><line x1="26" y1="62" x2="66" y2="62" stroke="#7896B4" stroke-width="3"/><line x1="46" y1="28" x2="46" y2="62" stroke="#7896B4" stroke-width="3"/><path d="M28 40 Q46 72 64 40" fill="none" stroke="#1D4E89" stroke-width="5" stroke-linecap="round"/><circle cx="46" cy="56" r="4.5" fill="#D64541"/><rect x="62" y="64" width="12" height="8" rx="2" fill="#D64541"/></svg><b>神戸大学文系数学 合格ノート</b></span><a href="#trend">出題傾向</a><a href="#points">解法ポイント</a><a href="#practice">演習問題</a><a href="#plan">学習計画</a></div></nav>
 
 <div class="sheet">
-<header>
+<header class="hero">
   <p class="kicker"><span>塾生配布用プリント　2028年受験生向け</span><span>2026年12月版</span></p>
   <h1>神戸大学 文系数学 合格ノート</h1>
   <p class="sub">試験時間80分・大問3題・すべて記述式（各大問は(1)(2)(3)の誘導つき）</p>
@@ -8728,6 +8786,8 @@ footer{margin-top:48px;padding-top:10px;border-top:1px solid var(--ink);font-siz
   まちがいに気づいたら、授業のときに教えてください。
 </footer>
 </div>
+
+<nav class="tabbar" aria-label="メインメニュー"><div class="in"><a href="#trend"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg></span>出題傾向</a><a href="#points"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c.8.7 1 1.5 1 3h6c0-1.5.2-2.3 1-3a6 6 0 0 0-4-10z"/></svg></span>解法ポイント</a><a href="#practice"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9l2 2 4-4"/></svg></span>演習問題</a><a href="#plan"><span class="ti" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg></span>学習計画</a></div></nav>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
